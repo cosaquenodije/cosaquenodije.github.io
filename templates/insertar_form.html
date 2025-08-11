@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+{% set nombre_bd = gestor.activa %}
+
+<a href="{{ url_for('index') }}" class="btn btn-secondary mb-3">← Volver al Panel</a>
+<h1>Insertar fila en {{ t }}</h1>
+<form method="post">
+  {% for n, ti in tabla.campos %}
+  <div class="form-group">
+    <input name="{{ n }}" class="form-control" placeholder="{{ n }} ({{ ti }})">
+  </div>
+  {% endfor %}
+  <button class="btn btn-primary">Insertar</button>
+</form>
+{% endblock %}

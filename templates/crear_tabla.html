@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+{% set nombre_bd = gestor.activa %}
+
+<a href="{{ url_for('index') }}" class="btn btn-secondary mb-3">← Volver al Panel</a>
+<h1>Crear Tabla en {{ nombre_bd }}</h1>
+<form method="post">
+  <div class="form-group">
+    <input name="nombre" class="form-control" placeholder="Nombre de la Tabla" required>
+  </div>
+  <div class="form-group">
+    <input name="campos" class="form-control" placeholder="id:int,nombre:varchar,edad:int" required>
+    <small class="form-text text-light">
+      Formato: campo:tipo separados por comas (tipos: int, varchar, float).
+    </small>
+  </div>
+  <button class="btn btn-primary">Crear Tabla</button>
+</form>
+{% endblock %}

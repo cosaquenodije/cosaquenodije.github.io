@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+{% set nombre_bd = gestor.activa %}
+{% set bd = gestor.bds[nombre_bd] %}
+
+<a href="{{ url_for('index') }}" class="btn btn-secondary mb-3">← Volver al Panel</a>
+<h1>Modificar Dato en {{ nombre_bd }}</h1>
+<ul class="list-group">
+  {% for t in bd.tablas %}
+  <li class="list-group-item">
+    <a href="{{ url_for('elegir_fila_modificar', t=t) }}">{{ t }}</a>
+  </li>
+  {% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+{% set nombre_bd = gestor.activa %}
+{% set tabla = gestor.bds[nombre_bd].tablas[t] %}
+
+<a href="{{ url_for('index') }}" class="btn btn-secondary mb-3">← Volver al Panel</a>
+<h1>Eliminar en {{ t }}</h1>
+<ul class="list-group">
+  {% for fila in tabla.datos %}
+  <li class="list-group-item">
+    <a href="{{ url_for('eliminar_dato', t=t, i=loop.index0) }}">
+      Eliminar fila {{ loop.index0 }}
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{% endblock %}

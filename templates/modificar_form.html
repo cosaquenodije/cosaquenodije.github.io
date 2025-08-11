@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+{% set nombre_bd = gestor.activa %}
+{% set tabla = gestor.bds[nombre_bd].tablas[t] %}
+
+<a href="{{ url_for('index') }}" class="btn btn-secondary mb-3">← Volver al Panel</a>
+<h1>Modificar fila {{ i }} en {{ t }}</h1>
+<form method="post">
+  {% for n, ti in tabla.campos %}
+  <div class="form-group">
+    <input name="{{ n }}" class="form-control"
+           placeholder="{{ n }} ({{ ti }})"
+           value="{{ tabla.datos[i][n] }}">
+  </div>
+  {% endfor %}
+  <button class="btn btn-primary">Guardar</button>
+</form>
+{% endblock %}

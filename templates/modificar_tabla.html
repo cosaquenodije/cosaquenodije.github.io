@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+{% set nombre_bd = gestor.activa %}
+{% set bd = gestor.bds[nombre_bd] %}
+
+<a href="{{ url_for('index') }}" class="btn btn-secondary mb-3">← Volver al Panel</a>
+<h1>Modificar Tabla en {{ nombre_bd }}</h1>
+<form method="post">
+  <div class="form-group">
+    <select name="tabla" class="form-control" required>
+      <option value="" disabled selected>-- Selecciona una tabla --</option>
+      {% for t in bd.tablas %}
+        <option value="{{ t }}">{{ t }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label><input type="radio" name="accion" value="renombrar" checked> Renombrar tabla</label><br>
+    <label><input type="radio" name="accion" value="agregar"> Agregar columna</label><br>
+    <label><input type="radio" name="accion" value="eliminar"> Eliminar columna</label>
+  </div>
+
+  <div class="form-group">
+    <input name="nuevo_nombre" class="form-control" placeholder="Nuevo nombre de la tabla">
+  </div>
+  <div class="form-group">
+    <input name="campo" class="form-control" placeholder="Nombre de la columna">
+  </div>
+  <div class="form-group">
+    <select name="tipo" class="form-control">
+      <option>int</option>
+      <option>varchar</option>
+      <option>float</option>
+    </select>
+  </div>
+
+  <button class="btn btn-primary">Aplicar Cambios</button>
+</form>
+{% endblock %}

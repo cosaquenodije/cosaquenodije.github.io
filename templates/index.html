@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block content %}
+{% set nombre_bd = gestor.activa %}
+
+<div class="mb-4">
+  <h2>Bases de Datos</h2>
+  <div class="card mb-3">
+    <div class="card-body p-0">
+      <table class="table table-hover table-dark mb-0">
+        <thead>
+          <tr><th>Nombre</th><th>Acciones</th></tr>
+        </thead>
+        <tbody>
+          {% for nombre in gestor.bds %}
+          <tr>
+            <td>{{ nombre }}</td>
+            <td>
+              {% if nombre_bd == nombre %}
+                <span class="badge badge-primary">Activa</span>
+              {% else %}
+                <a href="{{ url_for('seleccionar_bd', n=nombre) }}" class="btn btn-sm btn-outline-light">Seleccionar</a>
+              {% endif %}
+              <a href="{{ url_for('borrar_bd', n=nombre) }}" class="btn btn-sm btn-danger">Borrar</a>
+            </td>
+          </tr>
+          {% else %}
+          <tr><td colspan="2">No hay bases de datos creadas.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <a href="{{ url_for('crear_bd') }}" class="btn btn-light">➕ Crear Base de Datos</a>
+</div>
+
+<h1 class="mb-4">Panel de Control</h1>
+<div class="row">
+  {% macro btn(label, endpoint) -%}
+    <div class="col-md-3 mb-3">
+      <a href="{{ url_for(endpoint) }}" class="btn btn-primary btn-block"
+         {% if not nombre_bd %}disabled{% endif %}>{{ label }}</a>
+    </div>
+  {%- endmacro %}
+  {{ btn('Crear Tabla','crear_tabla') }}
+  {{ btn('Modificar Tabla','modificar_tabla') }}
+  {{ btn('Eliminar Tabla','eliminar_tabla_list') }}
+  {{ btn('Insertar Dato','insertar_dato_list') }}
+  {{ btn('Mostrar Datos','mostrar_datos_list') }}
+  {{ btn('Modificar Dato','modificar_dato_list') }}
+  {{ btn('Eliminar Dato','eliminar_dato_list') }}
+</div>
+{% endblock %}
